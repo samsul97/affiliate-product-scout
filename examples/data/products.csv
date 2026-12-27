@@ -1,0 +1,8 @@
+id,title,url,searchTerm,rank,price,rating,ratingCount,shopName,shopRating,shopRatingCount,imageUrl
+desk-oak,Folding Desk 80 cm Oak,https://example.com/desk-oak,folding desk,1,59,4.8,5200,Example Home,4.9,18000,https://example.com/desk-oak.jpg
+desk-white,Folding Desk 60 cm White,https://example.com/desk-white,folding desk,2,45,4.7,2100,Example Desks,4.8,6400,https://example.com/desk-white.jpg
+desk-mini,Mini Lap Desk,https://example.com/desk-mini,folding desk,3,19,4.2,900,Example Desks,4.8,6400,https://example.com/desk-mini.jpg
+desk-pro,Folding Desk Pro 120 cm,https://example.com/desk-pro,folding desk,4,139,4.9,310,Example Home,4.9,18000,https://example.com/desk-pro.jpg
+drawer-bamboo,Bamboo Drawer Organizer,https://example.com/drawer-bamboo,drawer organizer,1,24,4.8,7800,Example Kitchen,4.9,22000,https://example.com/drawer-bamboo.jpg
+drawer-clear,Clear Drawer Trays Set of 6,https://example.com/drawer-clear,drawer organizer,2,16,4.6,3400,Example Storage,4.7,5100,https://example.com/drawer-clear.jpg
+drawer-new,Expandable Drawer Divider,https://example.com/drawer-new,drawer organizer,3,14,,0,Example Storage,4.7,5100,https://example.com/drawer-new.jpg

@@ -1,0 +1,37 @@
+{
+  "name": "affiliate-product-scout",
+  "version": "1.0.0",
+  "description": "Picks affiliate products worth recommending: filters, scores and reads recent complaints before you promote anything.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Samsul Hadi (https://samsulhadiss.com)",
+  "repository": "github:samsul97/affiliate-product-scout",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "shortlist": "tsx src/cli/index.ts shortlist",
+    "brief": "tsx src/cli/index.ts brief",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "csv-stringify": "^6.9.0",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

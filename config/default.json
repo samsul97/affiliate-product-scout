@@ -1,0 +1,21 @@
+{
+  "searchTerms": ["folding desk", "drawer organizer"],
+  "country": "US",
+  "currency": "USD",
+  "reviewLanguage": "en",
+  "productsPerTerm": 30,
+  "shortlist": { "size": 5, "maxPerTerm": 2, "spares": 5 },
+  "requirements": {
+    "minRating": 4.5,
+    "minShopRating": 4.5,
+    "minPrice": 5,
+    "maxPrice": 80,
+    "blockedWords": ["supplement", "diet pill", "whitening", "vape", "tobacco", "weapon", "casino"]
+  },
+  "reviews": { "perProduct": 30, "maxAgeDays": 90, "minCount": 5, "maxComplaintRatio": 0.25 },
+  "scoring": {
+    "weights": { "demand": 25, "commission": 20, "trend": 20, "openness": 10, "trust": 10 },
+    "commissionRate": 0.05,
+    "commissionTarget": 3
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "searchTerms": ["rak dapur", "organizer lemari", "meja lipat laptop"],
+  "country": "ID",
+  "currency": "IDR",
+  "reviewLanguage": "id",
+  "productsPerTerm": 30,
+  "shortlist": { "size": 10, "maxPerTerm": 2, "spares": 5 },
+  "requirements": {
+    "minRating": 4.7,
+    "minShopRating": 4.8,
+    "minPrice": 30000,
+    "maxPrice": 300000,
+    "blockedWords": [
+      "obat",
+      "suplemen",
+      "pelangsing",
+      "jamu",
+      "pemutih",
+      "vape",
+      "rokok",
+      "senjata",
+      "judi",
+      "pinjol"
+    ]
+  },
+  "reviews": { "perProduct": 30, "maxAgeDays": 90, "minCount": 5, "maxComplaintRatio": 0.25 },
+  "scoring": {
+    "weights": { "demand": 25, "commission": 20, "trend": 20, "openness": 10, "trust": 10 },
+    "commissionRate": 0.05,
+    "commissionTarget": 15000
+  }
+}
