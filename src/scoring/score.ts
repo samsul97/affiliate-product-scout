@@ -26,12 +26,12 @@ export function scoreProduct(
   signal: MarketSignal | undefined,
   { scoring, productsPerTerm }: Pick<Config, 'scoring' | 'productsPerTerm'>,
 ): ScoredProduct {
-  const estimatedCommission = product.price * scoring.commissionRate
+  const commission = product.price * (product.commissionRate ?? scoring.commissionRate)
   const position = clamp(1 - (product.rank - 1) / productsPerTerm)
   const shopQuality = clamp(((product.shopRating ?? 0) - 4.5) / 0.5)
   const components: Record<ScoreComponent, number> = {
     demand: 0.7 * position + 0.3 * popularity(product.ratingCount),
-    commission: clamp(estimatedCommission / scoring.commissionTarget),
+    commission: clamp(commission / scoring.commissionTarget),
     trend: signal ? scoreTrend(signal.interest) : UNKNOWN,
     openness: signal ? clamp(1 - signal.competingAds / CROWDED_AD_COUNT) : UNKNOWN,
     trust: 0.6 * shopQuality + 0.4 * popularity(product.shopRatingCount),
@@ -44,5 +44,5 @@ export function scoreProduct(
     0,
   )
   const score = totalWeight > 0 ? Math.round((weighted / totalWeight) * 1000) / 10 : 0
-  return { ...product, score, estimatedCommission, components }
+  return { ...product, score, commission, components }
 }

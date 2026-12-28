@@ -44,17 +44,20 @@ export async function createShortlist(
   ])
   const products = removeDuplicates(found)
   const rejected: RejectedProduct[] = []
-  const scored: ScoredProduct[] = []
-
-  for (const product of products) {
+  const eligible = products.filter((product) => {
     const reason = findRejectionReason(product, config.requirements)
-    if (reason) {
-      rejected.push({ id: product.id, title: product.title, reason })
-      continue
-    }
-    const signal = signals.find(({ searchTerm }) => searchTerm === product.searchTerm)
-    scored.push(scoreProduct(product, signal, config))
-  }
+    if (reason) rejected.push({ id: product.id, title: product.title, reason })
+    return !reason
+  })
+
+  const rates = await source.findCommissionRates?.(eligible)
+  const scored = eligible.map((product) =>
+    scoreProduct(
+      { ...product, commissionRate: rates?.get(product.id) ?? product.commissionRate },
+      signals.find(({ searchTerm }) => searchTerm === product.searchTerm),
+      config,
+    ),
+  )
 
   const { size, spares, maxPerTerm } = config.shortlist
   const candidates = pickVaried(scored, size + spares, maxPerTerm)

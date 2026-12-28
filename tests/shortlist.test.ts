@@ -33,6 +33,16 @@ describe('createShortlist', () => {
   })
 })
 
+describe('commission', () => {
+  it('uses the real rate when it is known, and says when it is an estimate', async () => {
+    const findCommissionRates = () => Promise.resolve(new Map([['desk-oak', 0.1]]))
+    const shortlist = await createShortlist({ ...source, findCommissionRates }, config, now)
+    const report = shortlistToMarkdown(shortlist, 'USD')
+    expect(report).toContain('commission $5.90 (10%)')
+    expect(report).toContain('commission $1.20 (estimate)')
+  })
+})
+
 describe('pickVaried', () => {
   it('limits how many products share a search term', () => {
     const products = [1, 2, 3].map((rank) =>

@@ -57,6 +57,7 @@ export function createApifySource(client: ApifyClient, config: Config): ProductS
       shopRating: row.shopRating || null,
       shopRatingCount: row.shopRatingCount ?? 0,
       imageUrl: row.imageUrl ?? null,
+      commissionRate: null,
     }))
   }
 

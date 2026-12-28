@@ -49,6 +49,8 @@ npm run shortlist -- --data data/kitchen
 npm run shortlist -- --source apify --config config/indonesia.json
 ```
 
+Add a [RapidAPI](https://rapidapi.com) key as well to score products on the commission Shopee really pays, instead of an estimate.
+
 See [Data sources](docs/data-sources.md) for the file format, the cost check and how to add a marketplace.
 
 ## How it decides
@@ -64,7 +66,7 @@ Search terms, limits and weights live in [config/default.json](config/default.js
 
 - The score ranks products against your own settings. It does not predict sales.
 - Complaints are found by matching phrases, in English and Indonesian. Read a few reviews yourself before you decide.
-- Commission is an estimate until you enter the real rate from your affiliate program.
+- Commission is an estimate, marked as such, unless you provide the real rate in the CSV or through RapidAPI.
 - It does not create affiliate links, make videos or post anything.
 
 ## Project layout
@@ -72,7 +74,7 @@ Search terms, limits and weights live in [config/default.json](config/default.js
 ```
 src/config      settings and their validation
 src/domain      the types everything else shares
-src/sources     where products come from: CSV files or Apify
+src/sources     where data comes from: CSV files, Apify and RapidAPI
 src/pipeline    requirements, and the steps from products to shortlist
 src/scoring     the score and its parts
 src/reviews     finds complaints, with one vocabulary per language

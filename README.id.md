@@ -42,11 +42,13 @@ Kolom `searchTerm` harus sama dengan salah satu kata pencarian di berkas config.
 npm run shortlist -- --source apify --config config/indonesia.json
 ```
 
+Tambahkan juga kunci [RapidAPI](https://rapidapi.com) kalau ingin nilainya memakai komisi asli Shopee, bukan perkiraan.
+
 ## Batasannya
 
 - Nilai hanya mengurutkan produk menurut pengaturan Anda, bukan meramal penjualan.
 - Keluhan dicari dari kata-katanya, dalam bahasa Indonesia dan Inggris. Tetap baca beberapa ulasan sendiri.
-- Komisi masih perkiraan sampai Anda mengisi angka asli dari program affiliate.
+- Komisi hanya perkiraan, dan ditandai begitu, kecuali angka aslinya diisi di CSV atau diambil lewat RapidAPI.
 - Tidak membuat tautan affiliate, video, atau posting.
 
 Penjelasan lengkapnya ada dalam bahasa Inggris: [sumber data](docs/data-sources.md) dan [cara menilai](docs/scoring.md).

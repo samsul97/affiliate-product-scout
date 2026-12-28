@@ -17,6 +17,7 @@ export const createProduct = (changes: Partial<Product> = {}): Product => ({
   shopRating: 4.9,
   shopRatingCount: 5000,
   imageUrl: 'https://example.com/desk.jpg',
+  commissionRate: null,
   ...changes,
 })
 

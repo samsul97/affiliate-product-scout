@@ -21,6 +21,7 @@ const productRow = z.object({
   shopRating: emptyAsNull(z.coerce.number()),
   shopRatingCount: z.coerce.number().default(0),
   imageUrl: emptyAsNull(z.string()),
+  commissionRate: emptyAsNull(z.coerce.number().min(0).max(1)).default(null),
 })
 
 const reviewRow = z.object({
