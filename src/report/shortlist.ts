@@ -1,6 +1,6 @@
 import { stringify } from 'csv-stringify/sync'
 import type { Shortlist } from '../domain/types'
-import { describeComplaints, formatMoney, formatPercentage } from './format'
+import { describeCommission, describeComplaints, formatMoney, formatPercentage } from './format'
 
 /** A report for people: what was picked, why, and what was turned down. */
 export function shortlistToMarkdown(shortlist: Shortlist, currency: string): string {
@@ -14,7 +14,7 @@ export function shortlistToMarkdown(shortlist: Shortlist, currency: string): str
       `## ${index + 1}. ${product.title}`,
       '',
       `- Score: **${product.score}** (${parts})`,
-      `- Price: ${formatMoney(product.price, currency)}, estimated commission ${formatMoney(product.estimatedCommission, currency)}`,
+      `- Price: ${formatMoney(product.price, currency)}, commission ${describeCommission(product, currency)}`,
       `- Recent complaints: ${complaints.length > 0 ? complaints.join('; ') : 'none found'}`,
       `- Link: ${product.url}`,
     ].join('\n')
@@ -40,6 +40,8 @@ export const shortlistToCsv = ({ products }: Shortlist): string =>
       url: product.url,
       affiliateUrl: '',
       price: product.price,
+      commission: product.commission,
+      commissionIsEstimate: product.commissionRate === null,
       score: product.score,
       complaints: describeComplaints(product.reviews).join('; '),
     })),

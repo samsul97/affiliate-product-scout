@@ -41,7 +41,7 @@ export const configSchema = z.strictObject({
       openness: weight,
       trust: weight,
     }),
-    /** Your best guess until real numbers arrive from the affiliate program. */
+    /** Your best guess, used for products whose real rate is unknown. */
     commissionRate: share,
     /** Commission that earns the full score for that part. */
     commissionTarget: z.number().positive(),

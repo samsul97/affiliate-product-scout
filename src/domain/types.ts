@@ -13,6 +13,8 @@ export interface Product {
   shopRating: number | null
   shopRatingCount: number
   imageUrl: string | null
+  /** Share of the price you earn, from 0 to 1. Null until the affiliate program confirms it. */
+  commissionRate: number | null
 }
 
 export interface Review {
@@ -38,7 +40,8 @@ export type ScoreComponent = 'demand' | 'commission' | 'trend' | 'openness' | 't
 export interface ScoredProduct extends Product {
   /** 0 to 100. */
   score: number
-  estimatedCommission: number
+  /** What you earn per sale, based on the real rate when it is known. */
+  commission: number
   /** Each part from 0 to 1, so a score can always be explained. */
   components: Record<ScoreComponent, number>
 }

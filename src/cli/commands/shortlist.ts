@@ -6,6 +6,7 @@ import { shortlistToCsv, shortlistToMarkdown } from '../../report/shortlist'
 import { createApifySource } from '../../sources/apify'
 import { createApifyClient } from '../../sources/apify/client'
 import { createCsvSource } from '../../sources/csv'
+import { createCommissionFinder } from '../../sources/rapidapi'
 import type { ProductSource } from '../../sources/types'
 import { writeOutput } from '../output'
 
@@ -20,7 +21,9 @@ function createSource({ source, data }: Options, config: Config): ProductSource 
   if (source !== 'apify') throw new UserError(`Unknown source "${source}". Use csv or apify.`)
   const token = process.env.APIFY_TOKEN
   if (!token) throw new UserError('Set APIFY_TOKEN in .env first.')
-  return createApifySource(createApifyClient(token), config)
+  const live = createApifySource(createApifyClient(token), config)
+  const key = process.env.RAPIDAPI_KEY
+  return key ? { ...live, findCommissionRates: createCommissionFinder(key, config.country) } : live
 }
 
 export async function shortlist(options: Options) {

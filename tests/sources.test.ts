@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { countCompetingAds, createApifySource } from '../src/sources/apify'
 import { createApifyClient, type ApifyClient } from '../src/sources/apify/client'
 import { createCsvSource } from '../src/sources/csv'
+import { createCommissionFinder } from '../src/sources/rapidapi'
 import { config, createProduct } from './helpers'
 
 const createClient = (rows: unknown[], credit = 5) => {
@@ -85,5 +86,27 @@ describe('apify client', () => {
       .fn<typeof fetch>()
       .mockResolvedValue(new Response('No access', { status: 403 }))
     await expect(createApifyClient('x', request).run('a', {})).rejects.toThrow('(403): No access')
+  })
+})
+
+describe('commission finder', () => {
+  const products = Array.from({ length: 21 }, (_, index) => createProduct({ id: String(index) }))
+
+  it('asks for 20 products at a time and keeps only known rates', async () => {
+    const request = vi.fn<typeof fetch>().mockImplementation(async () =>
+      Response.json({
+        items: [{ item_id: 3, commission: { total_rate_pct: 13 } }, { item_id: 4 }],
+      }),
+    )
+    const rates = await createCommissionFinder('key', 'ID', request)(products)
+    expect(request).toHaveBeenCalledTimes(2)
+    expect([...rates]).toEqual([['3', 0.13]])
+  })
+
+  it('says so when the monthly quota is used up', async () => {
+    const request = vi.fn<typeof fetch>().mockResolvedValue(new Response('', { status: 429 }))
+    await expect(createCommissionFinder('key', 'ID', request)(products)).rejects.toThrow(
+      'no requests left this month',
+    )
   })
 })
