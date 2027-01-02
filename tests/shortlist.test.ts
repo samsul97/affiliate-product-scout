@@ -33,6 +33,44 @@ describe('createShortlist', () => {
   })
 })
 
+describe('spare products', () => {
+  const desks = [1, 2, 3].map((rank) =>
+    createProduct({ id: `desk-${rank}`, rank, searchTerm: 'folding desk' }),
+  )
+  const reviewsFor = (badIds: string[]) =>
+    desks.flatMap(({ id }) =>
+      Array.from({ length: 6 }, (_, index) => ({
+        id: `${id}-${index}`,
+        productId: id,
+        rating: badIds.includes(id) ? 1 : 5,
+        text: badIds.includes(id) ? 'Arrived broken' : 'Sturdy',
+        createdAt: null,
+      })),
+    )
+  const shortlistWith = (badIds: string[]) =>
+    createShortlist(
+      {
+        ...source,
+        findProducts: () => Promise.resolve(desks),
+        findReviews: () => Promise.resolve(reviewsFor(badIds)),
+      },
+      config,
+      now,
+    )
+
+  it('replaces a product that fails its reviews with the next one for the same term', async () => {
+    const { products } = await shortlistWith(['desk-1'])
+    expect(products.map(({ id }) => id)).toEqual(['desk-2', 'desk-3'])
+  })
+
+  it('explains why a good product is missing from the list', async () => {
+    const { products, rejected } = await shortlistWith([])
+    expect(products.map(({ id }) => id)).toEqual(['desk-1', 'desk-2'])
+    expect(rejected.map(({ id }) => id)).toEqual(['desk-3'])
+    expect(rejected[0]?.reason).toContain('better products took the available places')
+  })
+})
+
 describe('commission', () => {
   it('uses the real rate when it is known, and says when it is an estimate', async () => {
     const findCommissionRates = () => Promise.resolve(new Map([['desk-oak', 0.1]]))

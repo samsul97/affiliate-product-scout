@@ -1,6 +1,6 @@
 {
   "name": "affiliate-product-scout",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Picks affiliate products worth recommending: filters, scores and reads recent complaints before you promote anything.",
   "type": "module",
   "private": true,
