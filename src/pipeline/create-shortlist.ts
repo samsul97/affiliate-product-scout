@@ -12,12 +12,19 @@ import { scoreProduct } from '../scoring/score'
 import type { ProductSource } from '../sources/types'
 import { findRejectionReason } from './requirements'
 
+/** How many extra products per search term have their reviews read. */
+const SPARES_PER_TERM = 2
+
 const removeDuplicates = (products: Product[]) => [
   ...new Map(products.toReversed().map((product) => [product.id, product])).values(),
 ]
 
 /** Takes the best products while keeping any single search term from dominating. */
-export function pickVaried(products: ScoredProduct[], limit: number, maxPerTerm: number) {
+export function pickVaried<T extends ScoredProduct>(
+  products: T[],
+  limit: number,
+  maxPerTerm: number,
+): T[] {
   const perTerm = new Map<string, number>()
   return products
     .toSorted((a, b) => b.score - a.score)
@@ -60,7 +67,9 @@ export async function createShortlist(
   )
 
   const { size, spares, maxPerTerm } = config.shortlist
-  const candidates = pickVaried(scored, size + spares, maxPerTerm)
+  // The limit per search term is loosened here and applied after the reviews. Otherwise a product
+  // that fails its reviews could not be replaced by the next one for the same term.
+  const candidates = pickVaried(scored, size + spares, maxPerTerm + SPARES_PER_TERM)
   const reviews = await source.findReviews(candidates)
   const accepted: ShortlistedProduct[] = []
 
@@ -78,10 +87,20 @@ export async function createShortlist(
     else accepted.push({ ...candidate, reviews: summary })
   }
 
+  const shortlisted = pickVaried(accepted, size, maxPerTerm)
+  for (const product of accepted) {
+    if (shortlisted.includes(product)) continue
+    rejected.push({
+      id: product.id,
+      title: product.title,
+      reason: 'passed, but better products took the available places',
+    })
+  }
+
   return {
     createdAt: now.toISOString(),
     productCount: products.length,
-    products: accepted.slice(0, size),
+    products: shortlisted,
     rejected,
   }
 }
